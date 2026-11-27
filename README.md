@@ -1,54 +1,77 @@
-# Implementation-of-Simple-Linear-Regression-Model-for-Predicting-the-Marks-Scored
+# Implementation-of-Linear-Regression-Using-Gradient-Descent
 
 ## AIM:
-To write a program to predict the marks scored by a student using the simple linear regression model.
+To write a program to predict the profit of a city using the linear regression model with gradient descent.
 
 ## Equipments Required:
 1. Hardware – PCs
 2. Anaconda – Python 3.7 Installation / Jupyter notebook
 
 ## Algorithm
-1. Import required libraries and load the dataset (Hours and Marks).
-2.Separate data into input (X) and output (Y).
-3.Train the Simple Linear Regression model using the dataset.
-4.Predict marks for new input and display the result.
+1. Define the hypothesis (model)
+2.Define the cost function
+3.Update parameters using gradient descent
+4.Train and predict
+
 
 ## Program:
 ```
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_squared_error, r2_score
-X = np.array([1, 2, 3, 4, 5]).reshape(-1, 1)  
-Y = np.array([35, 40, 50, 55, 65])           
-model = LinearRegression()
-model.fit(X, Y)
-print("Slope (m):", model.coef_[0])
-print("Intercept (c):", model.intercept_)
 
-Y_pred = model.predict(X)
+# Load dataset
+data = pd.read_csv("Startup.csv")
 
-hours = np.array([[6]])
-predicted_marks = model.predict(hours)
-print("Predicted marks for 6 hours of study:", predicted_marks[0])
-mse = mean_squared_error(Y, Y_pred)
-r2 = r2_score(Y, Y_pred)
+# Select one feature (R&D Spend) and target (Profit)
+X = data['R&D Spend'].values
+y = data['Profit'].values
 
-print("Mean Squared Error:", mse)
-print("R2 Score:", r2)
-plt.scatter(X, Y, color='blue', label='Actual Data')
-plt.plot(X, Y_pred, color='red', label='Regression Line')
-plt.xlabel("Hours Studied")
-plt.ylabel("Marks Scored")
-plt.title("Simple Linear Regression Model")
-plt.legend()
+# Normalize (important for gradient descent)
+X = (X - X.mean()) / X.std()
+
+# Initialize parameters
+m = 0
+b = 0
+
+learning_rate = 0.01
+epochs = 1000
+n = len(X)
+
+# Gradient Descent
+for i in range(epochs):
+    y_pred = m * X + b
+    
+    # Gradients
+    dm = (-2/n) * np.sum(X * (y - y_pred))
+    db = (-2/n) * np.sum(y - y_pred)
+    
+    # Update
+    m = m - learning_rate * dm
+    b = b - learning_rate * db
+
+print("Slope (m):", m)
+print("Intercept (b):", b)
+
+# Predictions for plotting
+y_pred = m * X + b
+
+# Plot
+plt.scatter(X, y)
+plt.plot(X, y_pred)
+
+plt.xlabel("R&D Spend (Normalized)")
+plt.ylabel("Profit")
+plt.title("Gradient Descent on 50_Startups Dataset")
+
 plt.show()
+*/
 ```
 
 ## Output:
-<img width="865" height="670" alt="WhatsApp Image 2026-04-27 at 3 12 28 PM" src="https://github.com/user-attachments/assets/3beed6c9-a5e4-45d5-9fac-4c642152aa5b" />
+<img width="835" height="638" alt="WhatsApp Image 2026-04-29 at 3 25 28 PM" src="https://github.com/user-attachments/assets/a9c4f666-7554-4575-ac31-dba64d6f836b" />
 
 
 
 ## Result:
-Thus the program to implement the simple linear regression model for predicting the marks scored is written and verified using python programming.
+Thus the program to implement the linear regression using gradient descent is written and verified using python programming.
